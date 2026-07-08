@@ -1,0 +1,592 @@
+﻿import random   # to generate random stats 
+
+
+# Intro Program 
+print("""Welcome to your new job as an animal taker! 😽
+
+
+Each animal has 3 hearts ♥️♥️♥️
+
+
+and if you LOSE ALL of them then you are NOT  qualified to be their owner.\n""")
+
+
+enter = input("Press enter if you are ready to start your job ")
+if enter == "":
+    print("Ready to start!\n")
+
+
+print("Your job is to feed 🥗 , bathe 🧼, walk 👣, and take care ️ of the animals!\n")
+
+
+enter1 = input("Press enter if you are ready to meet your new furry friend!\n")
+if enter1 == "":
+
+
+    # Archie's Introduction
+    print("""  Meet Archie! 🐶
+He is a miniature poodle with lots of energy.
+It is your job to gain Archie's trust by making him like you!""")
+
+
+    print("""\nArchie's likes:
+    ✅ Long walks
+    ✅ Baths 
+    ✅ Treats such as chicken treats """)
+
+
+    print("""\nArchie's dislikes:
+    ❌ Short walks,
+        ❌ Being asked to play when he is tired 
+        ❌  Green beans """)
+
+
+# --- Archie Variables ---
+def reset_stats():
+    global archie_hearts, archie_energy
+    archie_hearts = 3
+    archie_energy = "rested"
+
+
+#show the hearts
+def show_hearts():
+    print("♥️" * archie_hearts + f" ({archie_hearts} hearts left)")
+#if they lose a heart
+def lose_heart():
+    global archie_hearts
+    archie_hearts -= 1
+    print("💔 Archie lost a heart!")
+    show_hearts()
+    
+#First Archie Activity  
+def walk_activity():
+    global archie_energy
+    walk = input("Would you like to go on a short or long walk? ").lower()
+    if walk == "short":
+        print("🐶: Awh man... I don't like short walks.")
+        lose_heart()
+    elif walk == "long":
+        print("🐶: That was amazing! I love long walks!")
+        archie_energy = "tired"
+        print("🐶: Whew! I'm tired now.")
+    else:
+        print("🐶: I don't get what kind of walk that is...")
+        lose_heart()
+
+
+#Second Archie Activity  
+def treat_activity():
+    treat = input("""What treat would you like to give Archie?
+1. Green beans
+2. Apple
+3. Chicken treats
+Enter 1/2/3: """)
+    if treat == "1":
+        print("🐶: YUCK! I thought this was supposed to be a treat.")
+        lose_heart()
+    elif treat == "2":
+        print("🐶: Yummm, I like apples!")
+    elif treat == "3":
+        print("🐶: Great choice! I love chicken treats!")
+    else:
+        print("🐶: I don't recognize that treat.")
+        lose_heart()
+
+
+#Third Archie Activity 
+def shower_activity():
+    global archie_energy
+    print("🐶: A relaxing bath! That helps me recover.")
+    archie_energy = "rested"
+
+
+#Fourth Archie Activity 
+def play_fetch_activity():
+    global archie_energy
+    if archie_energy == "tired":
+        print("🐶: I'm too tired to play fetch right now!")
+        lose_heart()
+    else:
+        print("🐶: Yay! I love fetch!")
+
+
+#Archie end of the day
+def game_activity(time_of_day):
+    global archie_hearts
+    if archie_hearts == 0:
+        return False
+
+
+    print(f"\n🌅 Time for your {time_of_day} activity with Archie!")
+    print("Choose an activity:")
+    print("1. Walk")
+    print("2. Give a treat")
+    print("3. Give a bath")
+    print("4. Play fetch")
+
+
+#user input
+    choice = input("Enter 1, 2, 3, or 4: ")
+
+
+    if choice == "1":
+        walk_activity()
+    elif choice == "2":
+        treat_activity()
+    elif choice == "3":
+        shower_activity()
+    elif choice == "4":
+        play_fetch_activity()
+    else:
+        print("🐶: I don't understand that activity.")
+        lose_heart() 
+
+
+    return archie_hearts > 0 #Check if archie_hearts is greater than 0.
+
+
+# General Pet Stats 
+def generate_basic_stats():
+    return {
+        "Hunger": random.randint(50, 100),
+        "Happiness": random.randint(50, 100),
+        "Energy": random.randint(30, 100)
+    }
+
+
+#Where the pets are stored 
+earned_pets = {}
+
+
+def view_earned_pets():
+    if not earned_pets:
+        print("You haven't earned any pets yet.")
+    else:
+        for pet, stats in earned_pets.items():
+            print(f"\n📋 Stats for {pet}:")
+            for stat, value in stats.items():
+                print(f"  {stat}: {value}")
+
+
+# -Full Day With Archie 
+def play_day():
+    reset_stats()
+    print("\n🐾 Welcome to a full day with Archie!")
+    show_hearts()
+
+
+#If user DOES NOT have 3 archie hearts 
+    for time in ["morning", "afternoon", "evening"]:
+        if not game_activity(time):
+            print("😢 Archie doesn't want to play anymore. You're not qualified to be his owner.")
+            
+
+
+# User has 3 archie hearts 
+    if archie_hearts == 3:
+        print("🎉 You made it through the day with full hearts! Archie is now your pet!")
+        if "Archie 🐶" not in earned_pets:
+            earned_pets["Archie 🐶"] = generate_basic_stats()
+
+
+#View archie's stats
+        see = input("Would you like to see Archie's stats? (yes/no): ").lower()
+        if see == "yes":
+            view_earned_pets()
+
+
+        next_pet = input("\nYou've proven yourself with Archie! Press enter if you are ready to meet Sadie the Cat: ")
+        if next_pet == "":
+            print("""🐱: Hello my name is Sadie!
+I love playing, my favourite toy is the laser pointer,
+I also love fish treats and taking naps.""")
+            play_sadie_day() #Play next code
+    else:
+        print(" Archie does not trust you “)
+        again = input("Press enter to try again to earn Archie's trust: ")
+        if again == "":
+            play_day() #Restart Archie’s code  
+
+
+# --- Sadie's Code ---
+
+
+# --- Sadie Variables ---
+def reset_sadie_stats():
+    global sadie_hearts, sadie_energy
+    sadie_hearts = 3
+    sadie_energy = "rested"
+    
+#show sadie's hearts 
+def show_sadie_hearts():
+    print("♥️" * sadie_hearts + f" ({sadie_hearts} hearts left)")
+    
+#when she loses a heart
+def sadie_lose_heart():
+    global sadie_hearts
+    sadie_hearts -= 1
+    print("💔 Sadie lost a heart!")
+    show_sadie_hearts()
+
+
+# --- Sadie Activities ---
+def sadie_play_activity():
+    global sadie_energy
+    if sadie_energy == "tired":
+        print("🐱: I'm too tired to play right now.")
+        sadie_lose_heart()
+    else:
+        print("🐱: Yay! I love chasing the laser pointer!")
+        sadie_energy = "tired"
+
+
+def sadie_treat_activity():
+    treat = input("""What treat would you like to give Sadie?
+1. Carrot
+2. Fish treats
+3. Cheese
+Enter 1/2/3: """)
+    if treat == "1":
+        print("🐱: I am not a bunny")
+        sadie_lose_heart()
+    elif treat == "2":
+        print("🐱: Yummy! I love fish treats!")
+    elif treat == "3":
+        print("🐱: Mmm, I do like cheese.")
+    else:
+        print("🐱: I don't know what that is ")
+        sadie_lose_heart()
+
+
+def sadie_nap_activity():
+    global sadie_energy
+    print("🐱: Purrrr... That nap was amazing!")
+    sadie_energy = "rested"
+
+
+def sadie_bath_activity():
+    print("🐱: NOOOO! I hate water!")
+    sadie_lose_heart()
+
+
+def sadie_walk_activity():
+    print("🐱: A walk?! Seriously? I'm a cat.")
+    sadie_lose_heart()
+
+
+# --- Sadie Interaction ---
+def sadie_activity(time_of_day):
+    global sadie_hearts
+    if sadie_hearts == 0:
+        return False
+
+
+    print(f"\n🌇 Time for your {time_of_day} activity with Sadie!")
+    choice = input("""What would you like to do?
+1. Play
+2. Treat
+3. Nap
+4. Bath
+5. Walk
+Enter 1/2/3/4/5: """).lower()
+
+
+#user input
+    if choice in ["1", "play"]:
+        sadie_play_activity()
+    elif choice in ["2", "treat"]:
+        sadie_treat_activity()
+    elif choice in ["3", "nap"]:
+        sadie_nap_activity()
+    elif choice in ["4", "bath"]:
+        sadie_bath_activity()
+    elif choice in ["5", "walk"]:
+        sadie_walk_activity()
+    else:
+        print("🐱: I don't understand that activity.")
+        sadie_lose_heart()
+
+
+    return sadie_hearts > 0 #if sadie's heart is 0
+
+
+# --- Full Day With Sadie ---
+def play_sadie_day():
+    reset_sadie_stats()
+    print("\n🐾 Welcome to a full day with Sadie the Cat!")
+    show_sadie_hearts()
+
+
+    for time in ["morning", "afternoon", "evening"]:
+        if not sadie_activity(time):
+            print("😿 Sadie ran away... You're not ready to be her owner.") #0 hearts
+            
+#User has 3 sadie hearts
+    if sadie_hearts == 3:
+        print("🎉 You made it through the day with full hearts! Sadie is now your pet!")
+        if "Sadie 🐱" not in earned_pets:
+            earned_pets["Sadie 🐱"] = generate_basic_stats()
+
+
+#view stats
+        see = input("Would you like to see Sadie's stats? (yes/no): ").lower()
+        if see == "yes":
+            view_earned_pets()
+
+
+        next_pet = input("\nYou've proven yourself with Sadie! Press enter if you are ready to meet Daisy the Bunny: ")
+        if next_pet == "":
+            play_daisy_day() #next animals 
+    else:
+        print("😿 You don't have 3 hearts. Sadie doesn't trust you yet.")
+        again = input("Press enter to try again to earn Sadie's trust: ")
+        if again == "":
+            play_sadie_day() # restart sadies code
+
+
+    #Daisy Code
+# --- Daisy Variables ---
+def reset_daisy_stats():
+    global daisy_hearts, daisy_energy
+    daisy_hearts = 3
+    daisy_energy = "rested"
+
+
+#view hearts 
+def show_daisy_hearts():
+    print("♥️" * daisy_hearts + f" ({daisy_hearts} hearts left)")
+    
+#when daisy loses a heart
+def lose_daisy_heart():
+    global daisy_hearts
+    daisy_hearts -= 1
+    print("💔 Daisy lost a heart!")
+    show_daisy_hearts()
+
+
+# --- Daisy Activities ---
+def feed_daisy():
+    food = input("🐰: What will you feed Daisy?\n1. Lettuce\n2. Chocolate\n3. Carrot\nEnter 1/2/3: ").lower()
+    if food in ["1", "lettuce"]:
+        print("🐰: Yummy! I love lettuce!")
+    elif food in ["2", "chocolate"]:
+        print("🐰: NO! Bunnies can't eat chocolate!")
+        lose_daisy_heart()
+    elif food in ["3", "carrot"]:
+        print("🐰: Crunch crunch... tasty!")
+    else:
+        print("🐰: I don't eat that!")
+        lose_daisy_heart()
+
+
+def pet_daisy():
+    print("🐰: Aww, gentle pets make me happy!")
+
+
+def bath_daisy():
+    print("🐰: Ugh! I don't like baths!")
+    lose_daisy_heart()
+
+
+def hop_daisy():
+    global daisy_energy
+    if daisy_energy == "tired":
+        print("🐰: I'm too tired to hop...")
+        lose_daisy_heart()
+    else:
+        print("🐰: Wheeee! Hopping is fun!")
+        daisy_energy = "tired"
+
+
+# --- Daisy Interaction ---
+def daisy_activity(time_of_day):
+    global daisy_hearts
+    if daisy_hearts == 0:
+        return False  #when daisy heart is at 0
+
+
+    print(f"\n🌼 Time for your {time_of_day} activity with Daisy!")
+    choice = input("""What would you like to do with Daisy?
+1. Feed her
+2. Pet her
+3. Give her a bath
+4. Let her hop around
+Enter here: """).lower()
+
+
+#user input 
+    if choice in ["1", "feed", "feed her"]:
+        feed_daisy()
+    elif choice in ["2", "pet", "pet her"]:
+        pet_daisy()
+    elif choice in ["3", "bath", "give her a bath"]:
+        bath_daisy()
+    elif choice in ["4", "hop", "let her hop around"]:
+        hop_daisy()
+    else:
+        print("🐰: Hmm? I don't know what that is.")
+        lose_daisy_heart()
+
+
+    return daisy_hearts > 0 #if heart is 0
+
+
+# --- Full Day With Daisy ---
+def play_daisy_day():
+    reset_daisy_stats()
+    print("\n🐰 Meet Daisy the Bunny! She's shy but loves to hop and munch on greens.")
+    show_daisy_hearts()
+
+
+
+
+#user does not have enough 
+    for time in ["morning", "afternoon", "evening"]:
+        if not daisy_activity(time):
+            print("😢 Daisy hopped away... you're not ready to be her owner.")
+        
+        
+#user has 3 daisy hearts 
+    if daisy_hearts == 3:
+        print("🎉 You completed the day with Daisy! She is now your pet!")
+        if "Daisy 🐰" not in earned_pets:
+            earned_pets["Daisy 🐰"] = generate_basic_stats()
+
+
+        see_stats = input("Would you like to see Daisy's stats? (yes/no): ").lower()
+        if see_stats == "yes":
+            view_earned_pets()
+
+
+        # Continue to next pet (like Cash 🐴)
+        next_pet = input("\nYou're doing great! Press enter to meet the next animal: ")
+        if next_pet == "":
+            print("🐴: Neigh! I'm Cash the Horse. Let's see if you're worthy of my trust!")
+            play_cash_day()  # for the next animal 
+            
+    else:
+        print("😢 Daisy doesn't trust you yet.")
+        again = input("Press enter to try again with Daisy: ")
+        if again == "":
+            play_daisy_day() #if they get less than 3 hearts 
+
+
+    
+      # Cash The Horse
+def reset_cash_stats():
+    global cash_hearts, cash_energy
+    cash_hearts = 3
+    cash_energy = "rested"
+
+
+#view hearts 
+def show_cash_hearts():
+    print("♥️" * cash_hearts + f" ({cash_hearts} hearts left)")
+
+
+def lose_cash_heart():
+    global cash_hearts
+    cash_hearts -= 1
+    print("💔 Cash lost a heart!")
+    show_cash_hearts()
+
+
+def brush_cash():
+    print("🐴: Ahhh... That feels nice. I love being brushed!")
+
+
+def feed_cash():
+    food = input("🐴: What will you feed Cash?\n1. Apple\n2. Hay\n3. Candy\nEnter 1/2/3: ").lower()
+    if food in ["1", "apple"]:
+        print("🐴: Crunch crunch... Delicious!")
+    elif food in ["2", "hay"]:
+        print("🐴: Mmm, hay is perfect.")
+    elif food in ["3", "candy"]:
+        print("🐴: Yuck! Candy hurts my tummy.")
+        lose_cash_heart()
+    else:
+        print("🐴: I do not know what that is")
+        lose_cash_heart()
+
+
+def race_cash():
+    global cash_energy
+    if cash_energy == "tired":
+        print("🐴: I'm too tired to race...")
+        lose_cash_heart()
+    else:
+        print("🐴: Yeehaw! That was a fast gallop!")
+        cash_energy = "tired"
+
+
+def rest_cash():
+    global cash_energy
+    print("🐴: Zzz... A nice nap helps me feel strong again.")
+    cash_energy = "rested"
+
+
+def cash_activity(time_of_day):
+    global cash_hearts
+    if cash_hearts == 0:
+        return False #if heart is 0 
+
+
+    print(f"\n🏇 Time for your {time_of_day} activity with Cash!")
+    choice = input("""What would you like to do with Cash?
+    1. Brush him
+    2. Feed him
+    3. Race him
+    4. Let him rest
+Enter here: """).lower()
+
+
+    if choice in ["1", "brush", "brush him"]:
+        brush_cash()
+    elif choice in ["2", "feed", "feed him"]:
+        feed_cash()
+    elif choice in ["3", "race", "race him"]:
+        race_cash()
+    elif choice in ["4", "rest", "let him rest"]:
+        rest_cash()
+    else:
+        print("🐴: Huh? I do not know what that is. ")
+        lose_cash_heart()
+
+
+    return cash_hearts > 0 #if heart is 0  
+
+
+def play_cash_day():
+    reset_cash_stats()
+    print("\n🐴 Meet Cash the Horse! He's strong, proud, and loves to be active.")
+    show_cash_hearts()
+
+
+    for time in ["morning", "afternoon", "evening"]:
+        if not cash_activity(time):
+            print("😢 Cash ran away. You're not ready to be his owner.")
+            
+
+
+    if cash_hearts == 3:
+        print("🎉 You completed the day with Cash! He is now your pet!\n")
+        
+
+
+        if "Cash 🐴" not in earned_pets:
+            earned_pets["Cash 🐴"] = generate_basic_stats()
+
+
+        see_stats = input("Would you like to see Cash's stats? (yes/no): ").lower()
+        if see_stats == "yes":
+            view_earned_pets()
+            print("You did it!! You completed the game !!! 🎉 ")
+    else:
+        print("Cash does not trust you yet")
+        again = input("Press enter to try again with Cash: ")
+        if again == "":
+            play_cash_day() #restart cash
+
+
+# Start the Game 
+play_day()
